@@ -113,8 +113,8 @@ GtGarbageCollectEvent >> hasBasicNewSource [
 { #category : #testing }
 GtGarbageCollectEvent >> isRelatedToSkiaImage [
 	^ callerStackTraceRecords anySatisfy: [ :aStackRecord |
-		aStackRecord  selector = #asForm and: [
-			aStackRecord receiverClassName = 'SkiaImage'] ]
+		(aStackRecord  selector sameContentAs: #asForm) and: [
+			aStackRecord receiverClassName sameContentAs: 'SkiaImage'] ]
 ]
 
 { #category : #accessing }
