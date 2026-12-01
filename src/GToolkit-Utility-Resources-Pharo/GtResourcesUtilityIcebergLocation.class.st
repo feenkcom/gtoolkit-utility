@@ -7,7 +7,7 @@ I search for a resource (file or directory) in Iceberg repositories directory:
 Class {
 	#name : #GtResourcesUtilityIcebergLocation,
 	#superclass : #GtResourcesUtilityLocation,
-	#category : #'GToolkit-Utility-Resources-Locations'
+	#category : #'GToolkit-Utility-Resources-Pharo'
 }
 
 { #category : #initialization }
