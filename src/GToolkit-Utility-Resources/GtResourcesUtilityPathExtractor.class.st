@@ -19,47 +19,7 @@ Class {
 	#category : #'GToolkit-Utility-Resources-Support'
 }
 
-{ #category : #testing }
-GtResourcesUtilityPathExtractor >> canEvaluate: aString [
-	<return: #Boolean>
-	| anAst |
-	anAst := RBParser 
-		parseExpression: aString
-		onError: [ :theString :aPosition | ^ false ].
-	(anAst allVariables allSatisfy: [ :eachNode | eachNode name = Path name ]) ifFalse: [ ^ false ].
-	(anAst sentMessages allSatisfy: [ :eachSymbol | #(* /) includes: eachSymbol ]) ifFalse: [ ^ false ].
-	anAst superMessages ifNotEmpty: [ ^ false ].
-	anAst selfMessages ifNotEmpty: [ ^ false ].
-	(anAst allChildren select: [ :eachNode | 
-		eachNode isLiteralNode and: [ eachNode value isString not ] ]) ifNotEmpty: [ ^ false ].
-	^ true
-]
-
-{ #category : #evaluating }
-GtResourcesUtilityPathExtractor >> evaluate: aString [
-	<return: #Path>
-	^ [ 
-		| aPath |
-		aPath := self class compiler 
-			source: aString;
-			receiver: nil;
-			requestor: self;
-			failBlock: [ nil ];
-			evaluate.
-		(aPath isKindOf: Path)
-			ifTrue: [ aPath ]
-			ifFalse: [ nil ].
-	] on: Error do: [ :anException | nil ]
-]
-
 { #category : #'interactive error protocol' }
 GtResourcesUtilityPathExtractor >> notify: aString at: anInteger in: aString3 [ 
 	"do nothing"
-]
-
-{ #category : #accessing }
-GtResourcesUtilityPathExtractor >> pathFrom: aString [
-	<return: #Path>
-	(self canEvaluate: aString) ifFalse: [ ^ nil ].
-	^ self evaluate: aString
 ]

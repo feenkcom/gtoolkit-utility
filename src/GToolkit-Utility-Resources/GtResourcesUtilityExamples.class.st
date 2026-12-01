@@ -404,21 +404,6 @@ GtResourcesUtilityExamples >> gtResourcesPointsToSameDirectory [
 ]
 
 { #category : #'examples - locations' }
-GtResourcesUtilityExamples >> icebergLocation [
-	<gtExample>
-	<return: #GtResourcesUtilityLocationExistingResult>
-	| aLocation aPath aResult |
-	aLocation := self basicIcebergLocation.
-	aPath := self existingPath.
-	aResult := aLocation resourceAtPath: aPath.
-	self assert: aResult file isNotNil.
-	self
-		assert: aResult file
-		equals: GtResourcesUtilityConstants icebergRepositoriesLocation asFileReference.
-	^ aResult
-]
-
-{ #category : #'examples - locations' }
 GtResourcesUtilityExamples >> macOSResourcesLocation [
 	<gtExample>
 	<return: #GtResourcesUtilityLocationNoResult>

@@ -24,5 +24,5 @@ GtResourcesUtilityIcebergLocation >> printOn: aStream [
 GtResourcesUtilityIcebergLocation >> resourceAtPath: aStringOrPath [
 	"Search the path in Iceberg repositories."
 	<return: #GtResourcesUtilityLocationResult>
-	^ self resultForPath: aStringOrPath in: GtResourcesUtilityConstants icebergRepositoriesLocation
+	^ self resultForPath: aStringOrPath in: IceLibgitRepository repositoriesLocation
 ]
