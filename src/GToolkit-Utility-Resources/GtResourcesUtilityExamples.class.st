@@ -30,8 +30,8 @@ GtResourcesUtilityExamples >> basicGtExtraLocation [
 { #category : #'examples - locations' }
 GtResourcesUtilityExamples >> basicIcebergLocation [
 	<gtExample>
-	<return: #GtResourcesUtilityIcebergLocation>
-	^ GtResourcesUtilityIcebergLocation new
+	<return: #GtResourcesUtilityGitLocation>
+	^ GtResourcesUtilityGitLocation new
 ]
 
 { #category : #'examples - locations' }
@@ -701,7 +701,7 @@ GtResourcesUtilityExamples >> resourceUtility [
 	self assert: anUtility locations size >= 3.
 	theLocationClasses := anUtility locations collect: #class.
 	anIcebergPosition := theLocationClasses
-			indexOf: GtResourcesUtilityIcebergLocation.
+			indexOf: GtResourcesUtilityGitLocation.
 	anGtExtraPosition := theLocationClasses
 			indexOf: GtResourcesUtilityGtExtraLocation.
 	anMacOSPosition := theLocationClasses
