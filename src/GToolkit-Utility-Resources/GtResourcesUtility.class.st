@@ -112,14 +112,6 @@ GtResourcesUtility >> locationsAtPath: aPathOrString [
 ]
 
 { #category : #accessing }
-GtResourcesUtility >> repositoriesLocation [
-	"Return an Iceberg repositories location. 
-	It is a local disk location where source code repositories take place."
-	<return: #FileReference>
-	^ GtResourcesUtilityConstants icebergRepositoriesLocation
-]
-
-{ #category : #accessing }
 GtResourcesUtility >> resourceAtPath: aPathOrString [
 	"Return a resource (file, directory) pointing to an Iceberg repository or to a local (deployed) Gt directory.
 	See the ${class:GtResourcesUtility}$ class comment for more details."

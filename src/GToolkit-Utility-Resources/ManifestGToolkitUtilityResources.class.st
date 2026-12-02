@@ -7,18 +7,19 @@ Class {
 { #category : #asserting }
 ManifestGToolkitUtilityResources class >> mustNotDependOn [
 	^ { 
+		'AST-Core'.
 		'Bloc'.
 		'Brick'.
+		'Iceberg-Libgit'.
 	}
 ]
 
 { #category : #asserting }
 ManifestGToolkitUtilityResources class >> mustOnlyDependOn [
-	^ {'AST-Core'.
+	^ {
 		'Collections-Sequenceable'.
 		'FileSystem-Core'.
 		'FileSystem-Path'.
-		'Iceberg-Libgit'.
 		'Kernel'.
 		'System-Platforms'}
 ]

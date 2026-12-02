@@ -35,6 +35,6 @@ ImageReadWriter class >> gtReaderClassFromStream: aBinaryStream [
 	Return nil, if there is not a reader that understands a stream format"
 	<return: #Behavior or: nil>
 	^ [ self readerClassFromStream: aBinaryStream ] 
-			on: Error 
+			on: Error, UnrecognizedImageFormatError 
 			do: [ :anException | anException return: nil ]
 ]

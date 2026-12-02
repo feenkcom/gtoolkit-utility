@@ -5,24 +5,25 @@ I search for a resource (file or directory) in Iceberg repositories directory:
 
 "
 Class {
-	#name : #GtResourcesUtilityIcebergLocation,
+	#name : #GtResourcesUtilityGitLocation,
 	#superclass : #GtResourcesUtilityLocation,
 	#category : #'GToolkit-Utility-Resources-Locations'
 }
 
 { #category : #initialization }
-GtResourcesUtilityIcebergLocation class >> defaultPriority [
+GtResourcesUtilityGitLocation class >> defaultPriority [
 	^ 10
 ]
 
 { #category : #printing }
-GtResourcesUtilityIcebergLocation >> printOn: aStream [
+GtResourcesUtilityGitLocation >> printOn: aStream [
 	aStream nextPutAll: 'Iceberg repositories directory'
 ]
 
 { #category : #accessing }
-GtResourcesUtilityIcebergLocation >> resourceAtPath: aStringOrPath [
+GtResourcesUtilityGitLocation >> resourceAtPath: aStringOrPath [
 	"Search the path in Iceberg repositories."
-	<return: #GtResourcesUtilityLocationResult>
-	^ self resultForPath: aStringOrPath in: GtResourcesUtilityConstants icebergRepositoriesLocation
+	<return: #GtResourcesUtilityLocationResult>	
+	
+	^ self resultForPath: aStringOrPath in: Smalltalk repositoriesLocation
 ]

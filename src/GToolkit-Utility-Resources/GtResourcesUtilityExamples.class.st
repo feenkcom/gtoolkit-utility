@@ -30,8 +30,8 @@ GtResourcesUtilityExamples >> basicGtExtraLocation [
 { #category : #'examples - locations' }
 GtResourcesUtilityExamples >> basicIcebergLocation [
 	<gtExample>
-	<return: #GtResourcesUtilityIcebergLocation>
-	^ GtResourcesUtilityIcebergLocation new
+	<return: #GtResourcesUtilityGitLocation>
+	^ GtResourcesUtilityGitLocation new
 ]
 
 { #category : #'examples - locations' }
@@ -404,21 +404,6 @@ GtResourcesUtilityExamples >> gtResourcesPointsToSameDirectory [
 ]
 
 { #category : #'examples - locations' }
-GtResourcesUtilityExamples >> icebergLocation [
-	<gtExample>
-	<return: #GtResourcesUtilityLocationExistingResult>
-	| aLocation aPath aResult |
-	aLocation := self basicIcebergLocation.
-	aPath := self existingPath.
-	aResult := aLocation resourceAtPath: aPath.
-	self assert: aResult file isNotNil.
-	self
-		assert: aResult file
-		equals: GtResourcesUtilityConstants icebergRepositoriesLocation asFileReference.
-	^ aResult
-]
-
-{ #category : #'examples - locations' }
 GtResourcesUtilityExamples >> macOSResourcesLocation [
 	<gtExample>
 	<return: #GtResourcesUtilityLocationNoResult>
@@ -716,7 +701,7 @@ GtResourcesUtilityExamples >> resourceUtility [
 	self assert: anUtility locations size >= 3.
 	theLocationClasses := anUtility locations collect: #class.
 	anIcebergPosition := theLocationClasses
-			indexOf: GtResourcesUtilityIcebergLocation.
+			indexOf: GtResourcesUtilityGitLocation.
 	anGtExtraPosition := theLocationClasses
 			indexOf: GtResourcesUtilityGtExtraLocation.
 	anMacOSPosition := theLocationClasses

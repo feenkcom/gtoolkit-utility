@@ -10,12 +10,6 @@ Class {
 }
 
 { #category : #files }
-GtResourcesUtilityConstants class >> icebergRepositoriesLocation [
-	<return: #FileReference>
-	^ IceLibgitRepository repositoriesLocation
-]
-
-{ #category : #files }
 GtResourcesUtilityConstants class >> localGtDirectory [
 	<return: #FileReference>
 	^ FileLocator imageDirectory / self localGtDirectoryName
