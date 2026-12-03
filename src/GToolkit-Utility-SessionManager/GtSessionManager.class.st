@@ -16,6 +16,13 @@ Class {
 	#category : #'GToolkit-Utility-SessionManager-Base'
 }
 
+{ #category : #'system changes' }
+GtSessionManager class >> classRemoved: anAnnouncement [
+	"The removed class is already obsolete when it is announced (its name is AnObsoleteFoo): unregister its original name"
+
+	self default unregisterClassNamed: anAnnouncement classRemoved originalName
+]
+
 { #category : #utilities }
 GtSessionManager class >> install [
 	"Install an instance of me as a replacement for the normal SessionManager"
@@ -34,7 +41,19 @@ GtSessionManager class >> install [
 	newSessionManager installSession: currentSession.
 	currentSession manager: newSessionManager.
 	SessionManager default: newSessionManager.
+	self subscribeToClassChanges.
 	^ newSessionManager
+]
+
+{ #category : #utilities }
+GtSessionManager class >> subscribeToClassChanges [
+	"Unregister the handlers of removed classes and follow renamed ones: in a Pharo 13 image the session manager
+	is not subscribed to these announcements (SessionManager class>>#initialize)"
+
+	self codeChangeAnnouncer unsubscribe: self.
+	self codeChangeAnnouncer weak
+		when: ClassRemoved send: #classRemoved: to: self;
+		when: ClassRenamed send: #classRenamed: to: self
 ]
 
 { #category : #utilities }
