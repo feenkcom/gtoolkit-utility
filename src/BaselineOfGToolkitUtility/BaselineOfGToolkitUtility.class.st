@@ -82,33 +82,34 @@ BaselineOfGToolkitUtility >> baseline: spec [
 		spec postLoadDoIt: #'postLoadChanges:'.
 		spec
 			baseline: 'GToolkitAnnouncerUtility' with: [
-				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.79/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.80/src' ].
 		spec
 			baseline: 'GToolkitBasicUtility' with: [
-				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.79/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.80/src' ].
 		spec
 			baseline: 'GToolkitAssertionUtility' with: [
-				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.79/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.80/src' ].
 		spec
 			baseline: 'GToolkitObjectComparerUtility' with: [
-				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.79/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.80/src' ].
 		spec
 			baseline: 'GToolkitFileUtility' with: [
-				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.79/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.80/src' ].
 		spec
 			baseline: 'GToolkitResourcesUtility' with: [
-				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.79/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.80/src' ].
 		spec
 			baseline: 'GToolkitSessionManagerUtility' with: [
-				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.79/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.80/src' ].
 		spec
 			baseline: 'Futures' with: [
-				spec repository: 'github://feenkcom/pharo-futures:v0.6.172/src' ].
+				spec repository: 'github://feenkcom/pharo-futures:v0.6.173/src' ].
 
 		spec package: 'GToolkit-Utility-MessageTally'.
 		spec package: 'GToolkit-Utility-SpaceTally'.
 		spec package: 'GToolkit-Utility-MemorySpace'.
-		spec package: 'GToolkit-Utility-StackOverflow'.
+		spec package: 'GToolkit-Utility-StackOverflow' with: [
+			spec requires: #(#Futures) ].
 		spec package: 'GToolkit-Utility-StackOverflowFuture' with: [
 			spec requires: #(#'GToolkit-Utility-StackOverflow' #Futures) ].
 		spec package: 'GToolkit-Utility-Streams'.
