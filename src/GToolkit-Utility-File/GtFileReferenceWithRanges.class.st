@@ -59,35 +59,33 @@ GtFileReferenceWithRanges >> gtStyledCodeFor: aView [
 	| parser styler |
 	(self isFile
 		and: [ (parser := SmaCCParser allSubclasses
-				detect: [ :each | each fileExtensions includes: '.' , self extension ]
-				ifNone: [  ]) notNil and: [ (styler := parser gtStyler) notNil ] ])
+					detect: [ :each | each fileExtensions includes: '.' , self extension ]
+					ifNone: [  ]) notNil and: [ (styler := parser gtStyler) notNil ] ])
 		ifFalse: [ ^ aView empty ].
 
-	^ aView explicit 
+	^ aView explicit
 		title: 'Code';
 		priority: 10;
-		stencil: [ | editor |
-			editor := BrEditor new
+		stencil: [ | editor text |
+			text := self contents asRopedText.
+			highlightRanges
+				do: [ :range | 
+					editor := BrEditor new.
+					(text from: range startIndex to: range endIndex)
+						attribute: (BlTextUnderlayAttribute paint: editor theme editor sourceReferenceHighlight)
+								beNotOverwritableByStyler ].
+			editor
 				aptitude: BrGlamorousCodeEditorAptitude new;
 				styler: styler;
-				text: self highlightedText;
-				yourself.
-			self firstStartLine > 5 ifTrue:
-				[ editor scrollToPosition: self firstStartLine - 5 ].
-			editor ].
-
+				text: text.
+			self firstStartLine > 5
+				ifTrue: [ editor scrollToPosition: self firstStartLine - 5 ].
+			editor ]
 ]
 
 { #category : #accessing }
-GtFileReferenceWithRanges >> highlightedText [ 
-	| text |
-
-	text := self contents asRopedText.
-	highlightRanges do: [ :range |
-		(text from: range startIndex to: range endIndex)
-			attribute: (BlTextHighlightAttribute paint: BrGlamorousColors errorBackgroundColor)
-				beNotOverwritableByStyler ].
-	^ text
+GtFileReferenceWithRanges >> highlightedRanges [
+	^ highlightRanges
 ]
 
 { #category : #initialization }
