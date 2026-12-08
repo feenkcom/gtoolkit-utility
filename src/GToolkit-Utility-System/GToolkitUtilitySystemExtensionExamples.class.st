@@ -9,6 +9,137 @@ Class {
 	#category : #'GToolkit-Utility-System-Examples'
 }
 
+{ #category : #'examples - iso8601' }
+GToolkitUtilitySystemExtensionExamples >> dateAndTimeAsIso8601MicroSeconds [
+	<gtExample>
+	<return: #String>
+	| string |
+	string := (DateAndTime
+			year: 2026
+			month: 12
+			day: 8
+			hour: 14
+			minute: 30
+			second: 5
+			nanoSecond: 1234000
+			offset: 1 hour) asIso8601.
+	self assert: string equals: '2026-12-08T14:30:05.001234+01:00'.
+	^ string
+]
+
+{ #category : #'examples - iso8601' }
+GToolkitUtilitySystemExtensionExamples >> dateAndTimeAsIso8601NegativeOffset [
+	<gtExample>
+	<return: #String>
+	| string |
+	string := (DateAndTime
+			year: 2026
+			month: 12
+			day: 8
+			hour: 14
+			minute: 30
+			second: 5
+			offset: (5 hours + 30 minutes) negated) asIso8601.
+	self assert: string equals: '2026-12-08T14:30:05-05:30'.
+	^ string
+]
+
+{ #category : #'examples - iso8601' }
+GToolkitUtilitySystemExtensionExamples >> dateAndTimeAsIso8601SubMicroSecondIgnored [
+	<gtExample>
+	<return: #String>
+	| string |
+	string := (DateAndTime
+			year: 2026
+			month: 12
+			day: 8
+			hour: 14
+			minute: 30
+			second: 5
+			nanoSecond: 999
+			offset: 1 hour) asIso8601.
+	self assert: string equals: '2026-12-08T14:30:05+01:00'.
+	^ string
+]
+
+{ #category : #'examples - iso8601' }
+GToolkitUtilitySystemExtensionExamples >> dateAndTimeAsIso8601Utc [
+	<gtExample>
+	<return: #String>
+	| string |
+	string := (DateAndTime
+			year: 2026
+			month: 12
+			day: 8
+			hour: 14
+			minute: 30
+			second: 5
+			offset: 1 hour) asIso8601Utc.
+	self assert: string equals: '2026-12-08T13:30:05Z'.
+	^ string
+]
+
+{ #category : #'examples - iso8601' }
+GToolkitUtilitySystemExtensionExamples >> dateAndTimeAsIso8601UtcMicroSeconds [
+	<gtExample>
+	<return: #String>
+	| string |
+	string := (DateAndTime
+			year: 2026
+			month: 12
+			day: 8
+			hour: 14
+			minute: 30
+			second: 5
+			nanoSecond: 1234000
+			offset: 1 hour) asIso8601Utc.
+	self assert: string equals: '2026-12-08T13:30:05.001234Z'.
+	^ string
+]
+
+{ #category : #'examples - iso8601' }
+GToolkitUtilitySystemExtensionExamples >> dateAndTimeAsIso8601WholeSeconds [
+	<gtExample>
+	<return: #String>
+	| string |
+	string := (DateAndTime
+			year: 2026
+			month: 12
+			day: 8
+			hour: 14
+			minute: 30
+			second: 5
+			offset: 1 hour) asIso8601.
+	self assert: string equals: '2026-12-08T14:30:05+01:00'.
+	^ string
+]
+
+{ #category : #'examples - iso8601' }
+GToolkitUtilitySystemExtensionExamples >> dateAsIso8601 [
+	<gtExample>
+	<return: #String>
+	| string |
+	string := (Date
+			year: 2026
+			month: 12
+			day: 8) asIso8601.
+	self assert: string equals: '2026-12-08'.
+	^ string
+]
+
+{ #category : #'examples - iso8601' }
+GToolkitUtilitySystemExtensionExamples >> dateAsIso8601Utc [
+	<gtExample>
+	<return: #String>
+	| date |
+	date := Date
+			year: 2026
+			month: 12
+			day: 8.
+	self assert: date asIso8601Utc equals: date asIso8601.
+	^ date asIso8601Utc
+]
+
 { #category : #examples }
 GToolkitUtilitySystemExtensionExamples >> gtQuiescentProcesses [
 	"Confirm that ProcessorScheduler>>gtQuiescentProcesses includes the expected processes"
