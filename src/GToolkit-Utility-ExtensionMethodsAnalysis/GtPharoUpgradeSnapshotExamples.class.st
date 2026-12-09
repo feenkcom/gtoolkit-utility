@@ -255,14 +255,18 @@ GtPharoUpgradeSnapshotExamples >> groupOpensItsMethodsInGt [
 { #category : #examples }
 GtPharoUpgradeSnapshotExamples >> headlessExpression [
 	<gtExample>
-	| expression |
+	| scriptFile outputFile expression |
+	scriptFile := FileReference newTempFilePrefix: 'upgrade-script-' suffix: '.st'.
+	outputFile := FileReference newTempFilePrefix: 'upgrade-output-' suffix: '.tsv'.
 	expression := GtPharoUpgradeScripts
-			headlessExpressionForScriptFile: '/tmp/x.st' asFileReference
-			arguments: {'/tmp/out.tsv'.
+			headlessExpressionForScriptFile: scriptFile
+			arguments: {outputFile fullName.
 					nil}.
 	self
 		assert: expression
-		equals: '(Smalltalk compiler evaluate: ''/tmp/x.st'' asFileReference contents) valueWithArguments: { ''/tmp/out.tsv''. nil }'.
+		equals: ('(Smalltalk compiler evaluate: {1} asFileReference contents) valueWithArguments: \{ {2}. nil \}'
+				format: {scriptFile fullName printString.
+						outputFile fullName printString}).
 	^ expression
 ]
 
