@@ -21,6 +21,13 @@ GtExtensionMethodsBaseImageOverridesReportBuilder class >> forGToolkit [
 	^ self new buildReportForGToolkit
 ]
 
+{ #category : #accessing }
+GtExtensionMethodsBaseImageOverridesReportBuilder >> baseImage [
+	^ GtPharoUpgradeBaseImage forCurrentImage
+		rootFolder: self targetFolder;
+		yourself
+]
+
 { #category : #analysis }
 GtExtensionMethodsBaseImageOverridesReportBuilder >> buildReportForComparisonResult: aResult forExtensionMethods: aCollection inProject: aProject [ 
 	aCollection withIndexDo: [ :aMethodWrapper :anIndex |
@@ -152,9 +159,8 @@ GtExtensionMethodsBaseImageOverridesReportBuilder >> ensureImageDownloaded [
 ]
 
 { #category : #accessing }
-GtExtensionMethodsBaseImageOverridesReportBuilder >> imageArchiveName [ 
-	^ imageArchiveName ifNil: [
-		'Pharo10-SNAPSHOT.build.521.sha.14f5413.arch.64bit.zip' ]
+GtExtensionMethodsBaseImageOverridesReportBuilder >> imageArchiveName [
+	^ imageArchiveName ifNil: [ self baseImage downloadUrl copyAfterLast: $/ ]
 ]
 
 { #category : #accessing }
@@ -163,9 +169,13 @@ GtExtensionMethodsBaseImageOverridesReportBuilder >> imageArchiveName: anArchive
 ]
 
 { #category : #accessing }
-GtExtensionMethodsBaseImageOverridesReportBuilder >> imageName [ 
-	^ imageName ifNil: [
-		'Pharo10-SNAPSHOT-64bit-14f5413.image' ]
+GtExtensionMethodsBaseImageOverridesReportBuilder >> imageName [
+	| base |
+	imageName ifNotNil: [ ^ imageName ].
+	base := self baseImage.
+	^ base imageFileOrNil
+		ifNil: [ 'Pharo' , base major printString , '.0-SNAPSHOT-64bit-' , base sha , '.image' ]
+		ifNotNil: [ :aFile | (aFile relativeTo: self targetFolder) pathString ]
 ]
 
 { #category : #accessing }
@@ -175,8 +185,7 @@ GtExtensionMethodsBaseImageOverridesReportBuilder >> imageName: anImageName [
 
 { #category : #accessing }
 GtExtensionMethodsBaseImageOverridesReportBuilder >> imageUrl [
-	^ imageUrl ifNil: [
-		'https://dl.feenk.com/pharo/', self imageArchiveName ]
+	^ imageUrl ifNil: [ self baseImage downloadUrl ]
 ]
 
 { #category : #accessing }
