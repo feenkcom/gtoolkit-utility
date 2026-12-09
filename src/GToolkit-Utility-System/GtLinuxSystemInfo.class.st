@@ -33,13 +33,24 @@ GtLinuxSystemInfo >> freeMemory [
 { #category : #'cpu info' }
 GtLinuxSystemInfo >> numberOfCores [
 	"Answer the number of cores on the host"
+	
+	^ self numberOfCoresFromCpuInfo: '/proc/cpuinfo'
+]
 
-	"/proc/cpuinfo may not contain information about an amount of `cpu cores`.
-	therefore we fallback to 1"
-	^ [ (self
-		colonSeparatedGet: 'cpu cores'
-		fromFile: '/proc/cpuinfo') asNumber ]
-	on: KeyNotFound do: [ :anError | 1 ]
+{ #category : #'cpu info' }
+GtLinuxSystemInfo >> numberOfCoresFromCpuInfo: aFileReference [
+	| coreField processorCount |
+	
+	^ [ coreField := [ self colonSeparatedGet: 'cpu cores' fromFile: aFileReference ]
+			on: KeyNotFound
+			do: [ :anError | '' ].
+	(coreField notEmpty and: [ coreField allSatisfy: #isDigit ])
+		ifTrue: [ | coreCount |
+			coreCount := coreField asNumber.
+			coreCount > 0 ifTrue: [ ^ coreCount ] ].
+	processorCount := aFileReference asFileReference contents lines
+			count: [ :line | (line includes: $:) and: [ (line copyUpTo: $:) trimBoth = 'processor' ] ].
+	processorCount max: 1 ] on: FileDoesNotExistException do: [ :anError | 1 ]
 ]
 
 { #category : #'cpu info' }
