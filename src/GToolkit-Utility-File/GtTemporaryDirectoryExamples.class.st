@@ -34,16 +34,13 @@ GtTemporaryDirectoryExamples >> explicitDirectoryIsGarbageCollected [
 	<gtExample>
 	<return: #FileReference>
 	| directory reference |
-	directory := self explicitDirectory.
+	DefaultExecutionEnvironment
+		beActiveDuring: [ directory := self explicitDirectory ].
 	reference := directory reference.
-
 	self assert: reference exists.
 	directory := nil.
-
 	2 timesRepeat: [ Smalltalk garbageCollect ].
-
 	self assert: reference exists not.
-
 	^ reference
 ]
 
@@ -68,16 +65,13 @@ GtTemporaryDirectoryExamples >> implicitDirectoryIsGarbageCollected [
 	<gtExample>
 	<return: #FileReference>
 	| directory reference |
-	directory := self implicitDirectory.
+	DefaultExecutionEnvironment
+		beActiveDuring: [ directory := self implicitDirectory ].
 	reference := directory reference.
-
 	self assert: reference exists.
 	directory := nil.
-
 	2 timesRepeat: [ Smalltalk garbageCollect ].
-
 	self assert: reference exists not.
-
 	^ reference
 ]
 
@@ -103,15 +97,12 @@ GtTemporaryDirectoryExamples >> prefixSuffixDirectoryIsGarbageCollected [
 	<gtExample>
 	<return: #FileReference>
 	| directory reference |
-	directory := self prefixSuffixDirectory.
+	DefaultExecutionEnvironment
+		beActiveDuring: [ directory := self prefixSuffixDirectory ].
 	reference := directory reference.
-
 	self assert: reference exists.
 	directory := nil.
-
 	2 timesRepeat: [ Smalltalk garbageCollect ].
-
 	self assert: reference exists not.
-
 	^ reference
 ]
