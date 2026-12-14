@@ -96,16 +96,16 @@ BaselineOfGToolkitUtility >> baseline: spec [
 					with: [ spec repository: 'github://feenkcom/gtoolkit-utility:main/src' ];
 				baseline: 'GToolkitSessionManagerUtility'
 					with: [ spec repository: 'github://feenkcom/gtoolkit-utility:main/src' ];
+				baseline: 'GToolkitStackOverflowUtility'
+					with: [ spec repository: 'github://feenkcom/gtoolkit-utility:main/src' ];
 				baseline: 'Futures'
 					with: [ spec repository: 'github://feenkcom/pharo-futures:main/src' ].
 			spec
 				package: 'GToolkit-Utility-MessageTally';
 				package: 'GToolkit-Utility-SpaceTally';
 				package: 'GToolkit-Utility-MemorySpace';
-				package: 'GToolkit-Utility-StackOverflow'
-					with: [ spec requires: #('Futures') ];
 				package: 'GToolkit-Utility-StackOverflowFuture'
-					with: [ spec requires: #('GToolkit-Utility-StackOverflow' 'Futures') ];
+					with: [ spec requires: #('GToolkitStackOverflowUtility' 'Futures') ];
 				package: 'GToolkit-Utility-Streams';
 				package: 'GToolkit-Utility-SUnit';
 				package: 'GToolkit-Utility-Tests'
