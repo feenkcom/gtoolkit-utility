@@ -80,7 +80,7 @@ GtSystemUtility class >> reportCatchedException: anException named: aString [
 	"Example:
 	[GtPharoWhenSendToExpanderStyler>>#style:ast:] Instance of GtCSSCoderViewModel did not understand #compositeVariableBindings"
 
-	NonInteractiveTranscript stdout
+	NonInteractiveTranscript stderr
 		nextPut: $[;
 		nextPutAll: aString asString;
 		nextPut: $];
