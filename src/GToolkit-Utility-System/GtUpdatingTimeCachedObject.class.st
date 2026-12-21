@@ -167,7 +167,8 @@ GtUpdatingTimeCachedObject >> scheduleNextUpdate [
 	| now |
 	now := DateAndTime now.
 	mutex critical: 
-			[self expirationTime <= now ifTrue: [^self].
+			[updateState = #stopped ifTrue: [^self].
+			self expirationTime <= now ifTrue: [^self].
 			scheduleTask
 				scheduledTime: lastRetrievedTime + cacheDuration - averageDuration.
 			TaskAtQueue schedule: scheduleTask]
@@ -206,9 +207,9 @@ GtUpdatingTimeCachedObject >> state [
 
 { #category : #'start - stop' }
 GtUpdatingTimeCachedObject >> stop [
-
-	updateState := #stopped.
-	TaskAtQueue default removeTask: scheduleTask.
+	mutex critical: 
+			[updateState := #stopped.
+			TaskAtQueue default removeTask: scheduleTask]
 ]
 
 { #category : #ui }
