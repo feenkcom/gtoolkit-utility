@@ -13,3 +13,9 @@ MemoryFileWriteStream >> next: count putAll: collection startingAt: offset [
 		putAll: collection 
 		startingAt: offset
 ]
+
+{ #category : #'*GToolkit-Utility-System' }
+MemoryFileWriteStream >> position: anInteger [
+	<gtPharoPatch: #Pharo>
+	self stream position: anInteger
+]
