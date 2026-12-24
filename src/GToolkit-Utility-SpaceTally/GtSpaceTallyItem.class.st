@@ -24,11 +24,6 @@ GtSpaceTallyItem class >> fromObjectsTally: aTally [
 ]
 
 { #category : #accessing }
-GtSpaceTallyItem >> amountOfObjects [
-	^ amountOfObjects
-]
-
-{ #category : #accessing }
 GtSpaceTallyItem >> analyzedClassName [
 	^ analyzedClassName
 ]
