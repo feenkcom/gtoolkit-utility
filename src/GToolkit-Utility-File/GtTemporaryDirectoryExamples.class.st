@@ -1,5 +1,5 @@
 "
-I exemplify {{gtExample:GtTemporaryDirectory}}.
+I exemplify {{gtClass:GtTemporaryDirectory}}.
 
 "
 Class {
